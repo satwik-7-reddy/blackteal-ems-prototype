@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EMS-for-BESS — Use-Case Adaptive Prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0D1614; --surface:#131F1C; --surface-2:#1A2925; --border:#233631;
+    --text:#E9F1EC; --text-dim:#8CA69B; --text-faint:#5C7268;
+    --teal:#4FD8B8; --teal-dim:#2A4B41; --copper:#D98F52;
+    --danger:#E2574C; --warning:#E8B84B;
+    --font-display:'Space Grotesk',sans-serif; --font-body:'IBM Plex Sans',sans-serif; --font-mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;}
+  .app{max-width:1180px;margin:0 auto;padding:30px 32px;}
+
+  .header{margin-bottom:20px;}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+  .brand-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--copper) 130%);position:relative;flex-shrink:0;}
+  .brand-mark::after{content:"";position:absolute;inset:6px;border-radius:3px;background:var(--bg);}
+  .brand-name{font-family:var(--font-display);font-weight:600;font-size:16px;}
+  .header-sub{font-size:12.5px;color:var(--text-dim);margin-left:38px;}
+
+  .tabs{display:flex;gap:8px;margin:20px 0 22px;border-bottom:1px solid var(--border);}
+  .tab{font-family:var(--font-mono);font-size:12.5px;color:var(--text-faint);padding:10px 4px;margin-right:22px;cursor:pointer;border-bottom:2px solid transparent;transition:.15s;}
+  .tab:hover{color:var(--text-dim);}
+  .tab.active{color:var(--teal);border-bottom-color:var(--teal);}
+  .tab-persona{font-size:10px;display:block;color:var(--text-faint);margin-top:2px;}
+
+  .view{display:none;animation:fade .25s ease;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+  .intent-strip{font-size:12px;color:var(--text-dim);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 16px;margin-bottom:18px;}
+  .intent-strip b{color:var(--text);}
+
+  .stack{display:flex;flex-direction:column;gap:14px;}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;position:relative;}
+  .panel.primary{border-color:var(--teal);}
+  .rank-badge{position:absolute;top:16px;right:18px;font-family:var(--font-mono);font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.5px;}
+  .panel.primary .rank-badge{color:var(--teal);}
+  .panel-head{display:flex;flex-direction:column;gap:2px;margin-bottom:14px;}
+  .panel-title{font-family:var(--font-display);font-weight:600;font-size:15px;}
+  .panel-desc{font-size:12px;color:var(--text-dim);max-width:560px;}
+
+  .panel.primary{padding:26px 26px;}
+  .panel.primary .panel-title{font-size:17px;}
+
+  /* generic content blocks */
+  .big-status{display:flex;align-items:center;gap:16px;}
+  .status-dot{width:16px;height:16px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px rgba(79,216,184,.5);flex-shrink:0;}
+  .status-text{font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--teal);}
+  .status-sub{font-size:12px;color:var(--text-dim);margin-top:3px;}
+
+  .metric-row{display:flex;gap:24px;flex-wrap:wrap;margin-top:6px;}
+  .metric{}
+  .metric-label{font-size:10.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.4px;font-family:var(--font-mono);margin-bottom:5px;}
+  .metric-value{font-family:var(--font-display);font-size:19px;font-weight:600;}
+  .metric-value.teal{color:var(--teal);} .metric-value.copper{color:var(--copper);} .metric-value.warn{color:var(--warning);}
+  .metric-note{font-size:10.5px;color:var(--text-faint);margin-top:3px;}
+
+  .chart-wrap{height:140px;margin-top:12px;}
+  .chart-wrap.tall{height:170px;}
+
+  .savings-hero{font-family:var(--font-display);font-size:38px;font-weight:700;color:var(--teal);}
+  .savings-hero-label{font-size:12px;color:var(--text-dim);margin-top:4px;}
+
+  .tier-stack{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+  .tier{display:grid;grid-template-columns:130px 1fr 80px;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);}
+  .tier.active{border-color:var(--teal);}
+  .tier-name{font-family:var(--font-mono);font-size:11px;}
+  .tier-bar-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+  .tier-bar-fill{height:100%;border-radius:3px;background:var(--teal);}
+  .tier-status{font-size:10px;font-family:var(--font-mono);text-align:right;}
+  .tier-status.on{color:var(--teal);} .tier-status.off{color:var(--text-faint);}
+
+  .list-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;}
+  .list-row:last-child{border-bottom:none;}
+  .list-row .lbl{color:var(--text-dim);}
+  .list-row .val{font-family:var(--font-mono);color:var(--text);}
+  .tag{font-size:10px;font-family:var(--font-mono);padding:2px 8px;border-radius:10px;}
+  .tag.ok{background:var(--teal-dim);color:var(--teal);}
+  .tag.warn{background:#463A1E;color:var(--warning);}
+
+  .muted-note{font-size:11px;color:var(--text-faint);margin-top:10px;font-style:italic;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="brand"><div class="brand-mark"></div><div class="brand-name">EMS / BESS Intelligence</div></div>
+    <div class="header-sub">Same three questions — safety, performance, health — reweighted per deployment type</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-view="household">Household<span class="tab-persona">homeowner</span></div>
+    <div class="tab" data-view="grid">Grid / Utility<span class="tab-persona">asset operator</span></div>
+    <div class="tab" data-view="datacenter">Data Center<span class="tab-persona">facility engineer</span></div>
+  </div>
+
+  <!-- HOUSEHOLD -->
+  <div class="view active" id="view-household">
+    <div class="intent-strip">Battery's job here: <b>be trustworthy and quietly save money.</b> Priority order: Safety → Health → Savings.</div>
+    <div class="stack">
+      <div class="panel primary">
+        <div class="rank-badge">Primary</div>
+        <div class="panel-head"><div class="panel-title">System status</div><div class="panel-desc">Plain-language state, no raw cell data — this is what a homeowner actually needs to know.</div></div>
+        <div class="big-status">
+          <div class="status-dot"></div>
+          <div>
+            <div class="status-text">All good</div>
+            <div class="status-sub">Your system is operating normally. Nothing needs your attention.</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="rank-badge">Secondary</div>
+        <div class="panel-head"><div class="panel-title">Battery health</div><div class="panel-desc">Checked rarely, framed around long-term confidence, not live monitoring.</div></div>
+        <div class="metric-row">
+          <div class="metric"><div class="metric-label">Health</div><div class="metric-value teal">91%</div><div class="metric-note">of original capacity</div></div>
+          <div class="metric"><div class="metric-label">Expected lifespan</div><div class="metric-value">9.5 yrs</div><div class="metric-note">remaining, on current trend</div></div>
+        </div>
+        <div class="muted-note">Next check-in: no action needed until your annual system review.</div>
+      </div>
+      <div class="panel">
+        <div class="rank-badge">Tertiary</div>
+        <div class="panel-head"><div class="panel-title">Savings</div><div class="panel-desc">The rewarding, glanceable number — not a trading dashboard.</div></div>
+        <div class="savings-hero">$4.20</div>
+        <div class="savings-hero-label">saved today by using stored solar instead of grid power</div>
+        <div class="chart-wrap"><canvas id="chartHouseholdSavings"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="view" id="view-grid">
+    <div class="intent-strip">Battery's job here: <b>generate revenue correctly.</b> Priority order: Revenue → Safety → Health (tied to revenue).</div>
+    <div class="stack">
+      <div class="panel primary">
+        <div class="rank-badge">Primary</div>
+        <div class="panel-head"><div class="panel-title">Dispatch revenue — actual vs. optimal</div><div class="panel-desc">The core operational question: are we capturing the value that was available today?</div></div>
+        <div class="metric-row" style="margin-bottom:6px;">
+          <div class="metric"><div class="metric-label">Captured today</div><div class="metric-value teal">$38,400</div></div>
+          <div class="metric"><div class="metric-label">Available</div><div class="metric-value">$41,200</div></div>
+          <div class="metric"><div class="metric-label">Capture rate</div><div class="metric-value warn">93.2%</div></div>
+        </div>
+        <div class="chart-wrap tall"><canvas id="chartGridRevenue"></canvas></div>
+        <div class="list-row"><span class="lbl">Revenue mix</span><span class="val">Arbitrage 61% · Freq. regulation 27% · Capacity 12%</span></div>
+        <div class="list-row"><span class="lbl">Grid contract compliance</span><span class="tag ok">Meeting obligations</span></div>
+      </div>
+      <div class="panel">
+        <div class="rank-badge">Secondary</div>
+        <div class="panel-head"><div class="panel-title">Safety / status</div><div class="panel-desc">Full technical detail — this audience knows what the numbers mean.</div></div>
+        <div class="metric-row">
+          <div class="metric"><div class="metric-label">Max cell ∆V</div><div class="metric-value">4.2mV</div></div>
+          <div class="metric"><div class="metric-label">Max module temp</div><div class="metric-value">34.1°C</div></div>
+          <div class="metric"><div class="metric-label">SOC</div><div class="metric-value teal">62%</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="rank-badge">Tertiary</div>
+        <div class="panel-head"><div class="panel-title">Health vs. wear tradeoff</div><div class="panel-desc">Explicitly tied back to the revenue panel above.</div></div>
+        <div class="metric-row">
+          <div class="metric"><div class="metric-label">SOH</div><div class="metric-value">94.6%</div></div>
+          <div class="metric"><div class="metric-label">Cycles this week</div><div class="metric-value copper">11</div></div>
+        </div>
+        <div class="muted-note">This week's aggressive dispatch may accelerate wear by ~0.3% SOH — still within plan.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA CENTER -->
+  <div class="view" id="view-datacenter">
+    <div class="intent-strip">Battery's job here: <b>absorb GPU load transients, stay ready.</b> Priority order: Readiness → Health risk → (revenue not applicable).</div>
+    <div class="stack">
+      <div class="panel primary">
+        <div class="rank-badge">Primary</div>
+        <div class="panel-head"><div class="panel-title">Power buffering readiness</div><div class="panel-desc">Is the system covering GPU load swings right now, and is bus voltage staying stable?</div></div>
+        <div class="metric-row" style="margin-bottom:8px;">
+          <div class="metric"><div class="metric-label">Bus voltage stability</div><div class="metric-value teal">±0.4%</div></div>
+          <div class="metric"><div class="metric-label">Redundancy</div><div class="metric-value">3 of 3 healthy</div></div>
+        </div>
+        <div class="tier-stack">
+          <div class="tier"><div class="tier-name">Tier 1 · Caps &lt;100ms</div><div class="tier-bar-track"><div class="tier-bar-fill" style="width:20%;background:var(--text-faint);"></div></div><div class="tier-status off">Observing</div></div>
+          <div class="tier active"><div class="tier-name">Tier 2 · Supercaps 100ms–10s</div><div class="tier-bar-track"><div class="tier-bar-fill" id="dcTier2" style="width:65%;"></div></div><div class="tier-status on">Active</div></div>
+          <div class="tier"><div class="tier-name">Tier 3 · BBU/BESS &gt;10s</div><div class="tier-bar-track"><div class="tier-bar-fill" style="width:10%;background:var(--copper);"></div></div><div class="tier-status off">Standby</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="rank-badge">Secondary</div>
+        <div class="panel-head"><div class="panel-title">Predictive risk to readiness</div><div class="panel-desc">Framed around lost buffering capacity, not abstract health %.</div></div>
+        <div class="list-row"><span class="lbl">Module 14 — imbalance trending</span><span class="tag warn">−6min buffer if unresolved</span></div>
+        <div class="list-row"><span class="lbl">Rack BBU capacity fade</span><span class="tag warn">~5 wks out</span></div>
+      </div>
+      <div class="panel">
+        <div class="rank-badge">Not applicable</div>
+        <div class="panel-head"><div class="panel-title">Revenue</div><div class="panel-desc">This system doesn't trade — showing an arbitrage chart here would be the wrong signal.</div></div>
+        <div class="metric-row">
+          <div class="metric"><div class="metric-label">Standby efficiency</div><div class="metric-value">98.1%</div></div>
+        </div>
+        <div class="muted-note">No dispatch strategy to optimize — value is measured in uptime, not dollars.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('view-'+tab.dataset.view).classList.add('active');
+  });
+});
+
+setInterval(()=>{
+  document.getElementById('dcTier2').style.width = (40+Math.random()*50)+'%';
+},1600);
+
+const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+new Chart(document.getElementById('chartHouseholdSavings'), {
+  type:'bar',
+  data:{labels:days, datasets:[{data:[2.1,3.4,4.2,1.8,5.0,6.3,4.2], backgroundColor:'#4FD8B8', borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+    scales:{x:{ticks:{color:'#5C7268',font:{size:9}},grid:{display:false}},y:{ticks:{color:'#5C7268',font:{size:9}},grid:{color:'#1A2925'}}}}
+});
+
+const hrs = Array.from({length:24},(_,i)=>i+'h');
+new Chart(document.getElementById('chartGridRevenue'), {
+  type:'line',
+  data:{labels:hrs, datasets:[
+    {label:'Actual', data:[12,11,10,9,14,22,31,38,44,41,36,33,35,42,48,52,58,55,47,38,29,22,17,13], borderColor:'#4FD8B8', backgroundColor:'rgba(79,216,184,0.08)', fill:true, tension:.35, pointRadius:0, borderWidth:2},
+    {label:'Optimal', data:[13,12,11,10,16,25,34,41,47,44,39,36,38,45,51,56,62,58,50,41,31,24,18,14], borderColor:'#5C7268', backgroundColor:'transparent', tension:.35, pointRadius:0, borderWidth:1.5, borderDash:[4,3]}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:'index'},
+    plugins:{legend:{display:true,position:'top',align:'end',labels:{color:'#8CA69B',boxWidth:10,font:{size:10,family:'IBM Plex Mono'}}}},
+    scales:{x:{ticks:{display:false},grid:{color:'#1A2925'}},y:{ticks:{color:'#5C7268',font:{size:9}},grid:{color:'#1A2925'}}}}
+});
+</script>
+</body>
+</html>
