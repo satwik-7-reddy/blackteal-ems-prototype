@@ -15,6 +15,24 @@ researching BlackTeal Energy's NeuralGuard platform.
 Open any file directly in a browser — no build step, no dependencies beyond
 CDN-loaded Chart.js and Google Fonts.
 
+## React app
+
+`app/` is a Vite + React + TypeScript rebuild of the three prototypes above,
+sharing one set of components (`StatusBadge`, `MetricCard`, `TierStack`,
+`AlertFeed`, `TrendChart`) across three routes reachable from the top nav:
+
+| Route | Prototype |
+|---|---|
+| `/fleet` | Fleet dashboard |
+| `/datacenter` | NeuralGuard data-center view |
+| `/use-case-switcher` | Household / grid / data-center use-case switcher |
+
+```
+cd app
+npm install
+npm run dev
+```
+
 ## Design intent
 
 These aren't meant to represent BlackTeal's actual internal architecture —

@@ -1,0 +1,149 @@
+.fleet-page {
+  display: flex;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.fleet-page__sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.fleet-page__nav-label {
+  font-size: 11px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-family: var(--font-mono);
+  margin-bottom: 10px;
+}
+
+.fleet-page__site-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fleet-page__site-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border: 1px solid transparent;
+}
+.fleet-page__site-row:hover {
+  background: var(--surface-2);
+}
+.fleet-page__site-row--active {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+.fleet-page__site-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fleet-page__site-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fleet-page__site-meta {
+  font-size: 11px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+
+.fleet-page__site-spark {
+  width: 36px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.fleet-page__main {
+  flex: 1;
+  padding: 28px 32px;
+  min-width: 0;
+}
+
+.fleet-page__topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.fleet-page__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.fleet-page__subtitle {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+.fleet-page__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+
+.fleet-page__thermal-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+}
+
+.fleet-page__cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+
+.fleet-page__legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+.fleet-page__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.fleet-page__legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .fleet-page {
+    flex-direction: column;
+  }
+  .fleet-page__sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .fleet-page__grid {
+    grid-template-columns: 1fr;
+  }
+}

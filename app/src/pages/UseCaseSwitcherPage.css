@@ -1,0 +1,123 @@
+.use-case-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 30px 32px;
+}
+
+.use-case-page__header {
+  margin-bottom: 20px;
+}
+
+.use-case-page__header-sub {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  margin-left: 38px;
+}
+
+.use-case-page__tabs {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.use-case-page__tab {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-faint);
+  padding: 10px 4px;
+  margin-right: 22px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: 0.15s;
+}
+.use-case-page__tab:hover {
+  color: var(--text-dim);
+}
+.use-case-page__tab--active {
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+}
+
+.use-case-page__tab-persona {
+  font-size: 10px;
+  display: block;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
+.use-case-page__intent-strip {
+  font-size: 12px;
+  color: var(--text-dim);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+}
+.use-case-page__intent-strip b {
+  color: var(--text);
+}
+
+.use-case-page__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.use-case-page__big-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.use-case-page__big-status .status-badge--dot {
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 0 14px rgba(79, 216, 184, 0.5);
+}
+
+.use-case-page__status-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.use-case-page__status-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+
+.use-case-page__metric-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.use-case-page__muted-note {
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.use-case-page__list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.use-case-page__list-row:last-child {
+  border-bottom: none;
+}
+.use-case-page__list-row-label {
+  color: var(--text-dim);
+}
+.use-case-page__list-row-value {
+  font-family: var(--font-mono);
+  color: var(--text);
+}

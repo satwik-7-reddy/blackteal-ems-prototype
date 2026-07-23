@@ -1,0 +1,76 @@
+.status-badge--dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-badge--dot.status-badge--teal {
+  background: var(--teal);
+  box-shadow: 0 0 6px rgba(79, 216, 184, 0.5);
+}
+.status-badge--dot.status-badge--warning {
+  background: var(--warning);
+}
+.status-badge--dot.status-badge--danger {
+  background: var(--danger);
+}
+.status-badge--dot.status-badge--neutral {
+  background: var(--text-faint);
+}
+.status-badge--dot.status-badge--pulse {
+  animation: pulse 1.6s infinite;
+}
+
+.status-badge--bar {
+  display: inline-block;
+  width: 6px;
+  align-self: stretch;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.status-badge--bar.status-badge--danger {
+  background: var(--danger);
+}
+.status-badge--bar.status-badge--warning {
+  background: var(--warning);
+}
+.status-badge--bar.status-badge--teal {
+  background: var(--teal);
+}
+.status-badge--bar.status-badge--copper {
+  background: var(--copper);
+}
+.status-badge--bar.status-badge--neutral {
+  background: var(--text-faint);
+}
+
+.status-badge--pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  text-align: right;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.status-badge--pill.status-badge--teal {
+  background: var(--teal-dim);
+  color: var(--teal);
+}
+.status-badge--pill.status-badge--warning {
+  background: var(--warning-dim);
+  color: var(--warning);
+}
+.status-badge--pill.status-badge--danger {
+  background: var(--danger-dim);
+  color: var(--danger);
+}
+.status-badge--pill.status-badge--copper {
+  background: var(--copper-dim);
+  color: var(--copper);
+}
+.status-badge--pill.status-badge--neutral {
+  background: var(--surface-2);
+  color: var(--text-faint);
+  border: 1px solid var(--border);
+}

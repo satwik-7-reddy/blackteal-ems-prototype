@@ -1,0 +1,92 @@
+.tier-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tier {
+  display: grid;
+  grid-template-columns: 120px 1fr 90px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  transition: border-color 0.2s;
+}
+.tier--active {
+  border-color: var(--teal);
+}
+
+.tier__name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tier__window {
+  font-size: 10.5px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+
+.tier__bar-track {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.tier__bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--teal);
+  transition: width 0.4s;
+}
+.tier__bar-fill--teal {
+  background: var(--teal);
+}
+.tier__bar-fill--copper {
+  background: var(--copper);
+}
+.tier__bar-fill--neutral {
+  background: var(--text-faint);
+}
+
+.tier-stack .status-badge--pill {
+  justify-self: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: right;
+}
+
+/* dense: compact styling used in the use-case switcher's data-center view */
+.tier-stack--dense {
+  gap: 8px;
+}
+.tier-stack--dense .tier {
+  grid-template-columns: 130px 1fr 80px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  gap: 12px;
+}
+.tier-stack--dense .tier__name {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+}
+.tier-stack--dense .tier__bar-track {
+  height: 6px;
+  border-radius: 3px;
+}
+.tier-stack--dense .tier__bar-fill {
+  border-radius: 3px;
+}
+.tier-stack--dense .status-badge--pill {
+  background: transparent !important;
+  padding: 0;
+  border: none;
+  font-size: 10px;
+}
